@@ -47,7 +47,19 @@ function Navbar() {
             Home
           </Link>
           <Link to="/team" className="nav-link" onClick={() => setIsMenuOpen(false)}>
-            Team
+            Roster
+          </Link>
+          <Link to="/schedule" className="nav-link" onClick={() => setIsMenuOpen(false)}>
+            Schedule
+          </Link>
+          <Link to="/news" className="nav-link" onClick={() => setIsMenuOpen(false)}>
+            News
+          </Link>
+          <Link to="/achievements" className="nav-link" onClick={() => setIsMenuOpen(false)}>
+            Achievements
+          </Link>
+          <Link to="/gallery" className="nav-link" onClick={() => setIsMenuOpen(false)}>
+            Gallery
           </Link>
           <Link to="/store" className="nav-link" onClick={() => setIsMenuOpen(false)}>
             Store

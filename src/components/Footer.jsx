@@ -24,9 +24,17 @@ function Footer() {
 
         <div className="footer-columns">
           <div className="footer-column">
-            <h4>Company</h4>
-            <Link to="/">About</Link>
-            <Link to="/team">Our Team</Link>
+            <h4>Team Hub</h4>
+            <Link to="/">Landing</Link>
+            <Link to="/team">Roster</Link>
+            <Link to="/schedule">Schedule</Link>
+            <Link to="/news">News</Link>
+          </div>
+
+          <div className="footer-column">
+            <h4>Media</h4>
+            <Link to="/achievements">Achievements</Link>
+            <Link to="/gallery">Gallery</Link>
             <Link to="/store">Merchandise</Link>
           </div>
 

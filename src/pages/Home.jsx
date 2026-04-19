@@ -1,260 +1,153 @@
 import { Link } from 'react-router-dom'
-import { useState, useRef, useEffect } from 'react'
 import './Home.css'
 
 function Home() {
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [touchStart, setTouchStart] = useState(0)
-  const [touchEnd, setTouchEnd] = useState(0)
-  const carouselRef = useRef(null)
-
-  const creators = [
+  const rosterSpotlight = [
     {
       id: 1,
-      avatar: '🎮',
-      name: 'StreamerPro',
-      platform: 'Twitch',
-      followers: '250K+ Followers',
-      links: [
-        { name: 'Twitch', url: '#' },
-        { name: 'YouTube', url: '#' }
-      ]
+      ign: 'Nova',
+      role: 'Entry Fragger',
+      game: 'CS2',
+      stat: '1.27 KD'
     },
     {
       id: 2,
-      avatar: '📹',
-      name: 'GameMaster',
-      platform: 'YouTube',
-      followers: '180K+ Subscribers',
-      links: [
-        { name: 'YouTube', url: '#' },
-        { name: 'Twitter', url: '#' }
-      ]
+      ign: 'Astra',
+      role: 'Controller',
+      game: 'Valorant',
+      stat: '78% KAST'
     },
     {
       id: 3,
-      avatar: '🎯',
-      name: 'ProGamer',
-      platform: 'Twitch',
-      followers: '320K+ Followers',
-      links: [
-        { name: 'Twitch', url: '#' },
-        { name: 'Instagram', url: '#' }
-      ]
-    },
-    {
-      id: 4,
-      avatar: '⚡',
-      name: 'EliteStream',
-      platform: 'YouTube',
-      followers: '150K+ Subscribers',
-      links: [
-        { name: 'YouTube', url: '#' },
-        { name: 'TikTok', url: '#' }
-      ]
+      ign: 'Vortex',
+      role: 'Jungle',
+      game: 'League of Legends',
+      stat: '6.9 KDA'
     }
   ]
 
-  const minSwipeDistance = 50
-
-  const onTouchStart = (e) => {
-    setTouchEnd(0)
-    setTouchStart(e.targetTouches[0].clientX)
-  }
-
-  const onTouchMove = (e) => {
-    setTouchEnd(e.targetTouches[0].clientX)
-  }
-
-  const onTouchEnd = () => {
-    if (!touchStart || !touchEnd) return
-    const distance = touchStart - touchEnd
-    const isLeftSwipe = distance > minSwipeDistance
-    const isRightSwipe = distance < -minSwipeDistance
-
-    if (isLeftSwipe && currentIndex < creators.length - 1) {
-      setCurrentIndex(currentIndex + 1)
+  const latestNews = [
+    {
+      id: 1,
+      title: 'H2K Clinches Spring Invitational Title',
+      excerpt: 'A 3-1 grand final closes out a dominant playoff run.',
+      date: 'Apr 11, 2026'
+    },
+    {
+      id: 2,
+      title: 'Roster Update: New Support Joins LoL Squad',
+      excerpt: 'Veteran shot-caller "Rune" joins ahead of the major split.',
+      date: 'Apr 8, 2026'
+    },
+    {
+      id: 3,
+      title: 'Behind the Scenes: Bootcamp Week 2',
+      excerpt: 'Daily scrims, VOD reviews, and player interviews from camp.',
+      date: 'Apr 5, 2026'
     }
-    if (isRightSwipe && currentIndex > 0) {
-      setCurrentIndex(currentIndex - 1)
-    }
-  }
-
-  const goToSlide = (index) => {
-    setCurrentIndex(index)
-  }
-
-  const nextSlide = () => {
-    setCurrentIndex((prev) => (prev === creators.length - 1 ? 0 : prev + 1))
-  }
-
-  const prevSlide = () => {
-    setCurrentIndex((prev) => (prev === 0 ? creators.length - 1 : prev - 1))
-  }
-
-  useEffect(() => {
-    if (carouselRef.current) {
-      carouselRef.current.style.transform = `translateX(-${currentIndex * 100}%)`
-    }
-  }, [currentIndex])
+  ]
 
   return (
     <div className="home">
       <section className="hero">
         <div className="hero-content">
-          <h1 className="hero-title">
-            <span className="gradient-text">H2K GAMING</span>
-          </h1>
-          <p className="hero-subtitle">Champions of the Arena</p>
+          <p className="hero-kicker">Elite Esports Organization</p>
+          <h1 className="hero-title gradient-text">H2K GAMING</h1>
           <p className="hero-description">
-            Competing at the highest level across multiple esports titles. 
-            Join us on our journey to greatness.
+            Team branding, championship ambition, and fan culture in one place.
+            Track our roster, schedule, results, and highlights all season long.
           </p>
           <div className="hero-buttons">
             <Link to="/team" className="btn btn-primary">
-              Meet the Team
+              Explore Roster
             </Link>
-            <Link to="/store" className="btn btn-secondary">
-              Visit Store
+            <Link to="/schedule" className="btn btn-secondary">
+              View Match Schedule
             </Link>
           </div>
         </div>
-        <div className="hero-visual">
-          <div className="floating-card card-1">
-            <img 
-              src="/images/valorant.webp" 
-              alt="Valorant" 
-              className="card-image"
-            />
-            <div className="game-card-overlay">
-              <span className="game-title">Valorant</span>
-            </div>
+        <div className="hero-metrics">
+          <div className="metric-card">
+            <span className="metric-value">4</span>
+            <span className="metric-label">Active Divisions</span>
           </div>
-          <div className="floating-card card-2">
-            <img 
-              src="/images/cs2.webp" 
-              alt="CS 2" 
-              className="card-image"
-            />
-            <div className="game-card-overlay">
-              <span className="game-title">CS 2</span>
-            </div>
+          <div className="metric-card">
+            <span className="metric-value">22</span>
+            <span className="metric-label">Upcoming Matches</span>
           </div>
-          <div className="floating-card card-3">
-            <img 
-              src="/images/marvel-rivals.webp" 
-              alt="Marvel Rivals" 
-              className="card-image"
-            />
-            <div className="game-card-overlay">
-              <span className="game-title">Marvel Rivals</span>
-            </div>
-          </div>
-          <div className="floating-card card-4">
-            <img 
-              src="/images/league-of-legends.webp" 
-              alt="League of Legends" 
-              className="card-image"
-            />
-            <div className="game-card-overlay">
-              <span className="game-title">League of Legends</span>
-            </div>
+          <div className="metric-card">
+            <span className="metric-value">15</span>
+            <span className="metric-label">Trophies Won</span>
           </div>
         </div>
       </section>
 
-      <section className="features">
+      <section className="home-section">
         <div className="container">
-          <h2 className="section-title">Why Support H2K Gaming</h2>
-          <div className="features-grid">
-            <div className="feature-card">
-              <div className="feature-icon">🏆</div>
-              <h3>Championship Winners</h3>
-              <p>Multiple tournament victories and consistent top-tier performance</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">⚡</div>
-              <h3>Elite Players</h3>
-              <p>World-class talent competing at the highest level</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">🎮</div>
-              <h3>Multiple Titles</h3>
-              <p>Competing across various esports disciplines</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">🌟</div>
-              <h3>Global Community</h3>
-              <p>Join thousands of fans supporting our journey</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="creators-section">
-        <div className="container">
-          <h2 className="section-title">Our Creators</h2>
-          <p className="creators-subtitle">
-            Follow our talented content creators and streamers
-          </p>
-          <div className="creators-carousel-wrapper">
-            <button className="carousel-btn carousel-btn-prev" onClick={prevSlide}>
-              ‹
-            </button>
-            <div 
-              className="creators-carousel"
-              onTouchStart={onTouchStart}
-              onTouchMove={onTouchMove}
-              onTouchEnd={onTouchEnd}
-            >
-              <div className="creators-carousel-track" ref={carouselRef}>
-                {creators.map((creator) => (
-                  <div key={creator.id} className="creator-card">
-                    <div className="creator-avatar">{creator.avatar}</div>
-                    <h3 className="creator-name">{creator.name}</h3>
-                    <p className="creator-platform">{creator.platform}</p>
-                    <p className="creator-followers">{creator.followers}</p>
-                    <div className="creator-links">
-                      {creator.links.map((link, idx) => (
-                        <a 
-                          key={idx}
-                          href={link.url} 
-                          className="creator-link" 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                        >
-                          {link.name}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <button className="carousel-btn carousel-btn-next" onClick={nextSlide}>
-              ›
-            </button>
-          </div>
-          <div className="carousel-dots">
-            {creators.map((_, index) => (
-              <button
-                key={index}
-                className={`carousel-dot ${currentIndex === index ? 'active' : ''}`}
-                onClick={() => goToSlide(index)}
-                aria-label={`Go to slide ${index + 1}`}
-              />
+          <h2 className="section-title">Roster Showcase</h2>
+          <div className="roster-grid">
+            {rosterSpotlight.map((player) => (
+              <article key={player.id} className="home-card">
+                <p className="home-card-kicker">{player.game}</p>
+                <h3>{player.ign}</h3>
+                <p>{player.role}</p>
+                <p className="home-card-stat">{player.stat}</p>
+              </article>
             ))}
           </div>
+          <div className="section-cta">
+            <Link to="/team" className="btn btn-secondary">
+              Full Team Profiles
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="cta-section">
+      <section className="home-section home-section-alt">
         <div className="container">
-          <h2>Ready to Support the Team?</h2>
-          <p>Check out our official merchandise and gear up with H2K Gaming</p>
-          <Link to="/store" className="btn btn-primary btn-large">
-            Shop Now
-          </Link>
+          <h2 className="section-title">Latest News</h2>
+          <div className="news-grid">
+            {latestNews.map((item) => (
+              <article key={item.id} className="home-card">
+                <p className="home-card-kicker">{item.date}</p>
+                <h3>{item.title}</h3>
+                <p>{item.excerpt}</p>
+              </article>
+            ))}
+          </div>
+          <div className="section-cta">
+            <Link to="/news" className="btn btn-secondary">
+              Read All News
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section">
+        <div className="container">
+          <h2 className="section-title">Explore Team Hub</h2>
+          <div className="hub-grid">
+            <div className="hub-link-card">
+              <h3>Match Schedule</h3>
+              <p>Upcoming fixtures, recent results, and bracket progress.</p>
+              <Link to="/schedule">Open Schedule</Link>
+            </div>
+            <div className="hub-link-card">
+              <h3>Achievements</h3>
+              <p>Trophy case, championship wins, and signature milestones.</p>
+              <Link to="/achievements">See Achievements</Link>
+            </div>
+            <div className="hub-link-card">
+              <h3>Media Gallery</h3>
+              <p>Photo sets, stream links, and match highlight reels.</p>
+              <Link to="/gallery">Browse Media</Link>
+            </div>
+            <div className="hub-link-card">
+              <h3>Merchandise Store</h3>
+              <p>Team gear and fanwear with checkout-ready cart support.</p>
+              <Link to="/store">Visit Store</Link>
+            </div>
+          </div>
         </div>
       </section>
     </div>

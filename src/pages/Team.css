@@ -192,6 +192,23 @@
   border-radius: 16px;
 }
 
+.team-stats-per-game {
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+  padding: 2rem 1.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.team-stats-heading {
+  font-size: 1.35rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: none;
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));

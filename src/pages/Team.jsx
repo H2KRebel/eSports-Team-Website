@@ -186,6 +186,36 @@ function Team() {
   const games = ['Valorant', 'CS 2', 'Marvel Rivals', 'League of Legends']
   const currentTeam = teams[activeGame]
 
+  const teamStatsByGame = {
+    Valorant: [
+      { value: '4', label: 'VCT Stage Wins' },
+      { value: '68%', label: 'Map Win Rate (2026)' },
+      { value: '12', label: 'Playoff Appearances' },
+      { value: '2', label: 'International LAN Titles' }
+    ],
+    'CS 2': [
+      { value: '5', label: 'Tournament Wins' },
+      { value: '1.12', label: 'Team Rating (HLTV-style)' },
+      { value: '58%', label: 'Pistol Round Win %' },
+      { value: '9', label: 'Top-4 Finishes' }
+    ],
+    'Marvel Rivals': [
+      { value: '3', label: 'Season Finals' },
+      { value: '72%', label: 'Match Win Rate' },
+      { value: '18', label: 'Hero Pool Wins' },
+      { value: '1', label: 'Launch Invitational Win' }
+    ],
+    'League of Legends': [
+      { value: '7', label: 'Split Playoff Runs' },
+      { value: '62%', label: 'Game Win Rate' },
+      { value: '4', label: 'MSI / Worlds Appearances' },
+      { value: '2', label: 'Domestic Titles' }
+    ]
+  }
+
+  const currentStats = teamStatsByGame[activeGame]
+  const statsHeadingId = `stats-heading-${activeGame.replace(/\s+/g, '-').toLowerCase()}`
+
   return (
     <div className="team-page">
       <div className="team-hero">
@@ -234,32 +264,22 @@ function Team() {
               </div>
             ))}
           </div>
+
+          <section className="team-stats team-stats-per-game" aria-labelledby={statsHeadingId}>
+            <h2 className="team-stats-heading" id={statsHeadingId}>
+              {activeGame} — team statistics
+            </h2>
+            <div className="stats-grid">
+              {currentStats.map((stat, idx) => (
+                <div key={`${activeGame}-${idx}`} className="stat-card">
+                  <div className="stat-number">{stat.value}</div>
+                  <div className="stat-label">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
       </div>
-
-      <section className="team-stats">
-        <div className="container">
-          <h2 className="section-title">Team Statistics</h2>
-          <div className="stats-grid">
-            <div className="stat-card">
-              <div className="stat-number">15+</div>
-              <div className="stat-label">Tournament Wins</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-number">3</div>
-              <div className="stat-label">World Championships</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-number">50+</div>
-              <div className="stat-label">Top 3 Finishes</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-number">100K+</div>
-              <div className="stat-label">Fans Worldwide</div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }
