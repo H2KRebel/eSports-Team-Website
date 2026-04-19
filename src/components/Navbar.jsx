@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import { useState, useEffect } from 'react'
+import { useAuth } from '../context/AuthContext'
 import './Navbar.css'
 
 function Navbar() {
+  const { user, ready } = useAuth()
   const [cartCount, setCartCount] = useState(0)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [logoError, setLogoError] = useState(false)
@@ -61,9 +63,21 @@ function Navbar() {
           <Link to="/gallery" className="nav-link" onClick={() => setIsMenuOpen(false)}>
             Gallery
           </Link>
+          <Link to="/sponsors" className="nav-link" onClick={() => setIsMenuOpen(false)}>
+            Sponsors
+          </Link>
           <Link to="/store" className="nav-link" onClick={() => setIsMenuOpen(false)}>
             Store
           </Link>
+          {ready && user ? (
+            <Link to="/admin" className="nav-link" onClick={() => setIsMenuOpen(false)}>
+              Dashboard
+            </Link>
+          ) : (
+            <Link to="/login" className="nav-link" onClick={() => setIsMenuOpen(false)}>
+              Sign in
+            </Link>
+          )}
           <Link 
             to="/store" 
             className="nav-link cart-link" 

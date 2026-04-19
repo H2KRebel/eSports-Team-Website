@@ -128,6 +128,15 @@
   z-index: 1;
 }
 
+.player-avatar .player-photo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
 .player-info {
   padding: 2rem;
 }

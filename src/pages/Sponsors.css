@@ -1,0 +1,136 @@
+.sponsors-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 20px 4rem;
+}
+
+.sponsors-header {
+  margin-bottom: 1.5rem;
+}
+
+.sponsors-header h1 {
+  font-size: 2.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.sponsors-header p {
+  color: var(--text-muted);
+  max-width: 780px;
+}
+
+.tier-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.tier-card {
+  background: var(--dark-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.tier-card h2 {
+  margin-bottom: 0.35rem;
+}
+
+.tier-description {
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.tier-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+
+.sponsor-logo-tile {
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: var(--text-secondary);
+  border-radius: 10px;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.partnership-sections {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1rem;
+}
+
+.partner-card {
+  background: var(--dark-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.partner-card h2 {
+  margin-bottom: 0.45rem;
+}
+
+.partner-card p {
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.sponsor-form {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.sponsor-form label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.sponsor-form input,
+.sponsor-form select,
+.sponsor-form textarea {
+  width: 100%;
+  background: var(--dark-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  padding: 0.65rem 0.75rem;
+}
+
+.sponsor-form textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.sponsor-form button {
+  margin-top: 0.4rem;
+}
+
+.success-note {
+  margin-top: 0.7rem;
+  color: var(--success-color);
+  font-weight: 600;
+}
+
+.media-kit-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.media-kit-button {
+  width: fit-content;
+}
+
+@media (max-width: 900px) {
+  .partnership-sections {
+    grid-template-columns: 1fr;
+  }
+}

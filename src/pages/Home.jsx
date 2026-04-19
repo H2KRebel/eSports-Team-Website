@@ -69,7 +69,7 @@ function Home() {
         <div className="hero-metrics">
           <div className="metric-card">
             <span className="metric-value">4</span>
-            <span className="metric-label">Active Divisions</span>
+            <span className="metric-label">Active Rosters</span>
           </div>
           <div className="metric-card">
             <span className="metric-value">22</span>

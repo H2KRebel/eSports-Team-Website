@@ -1,8 +1,32 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import './Footer.css'
 
 function Footer() {
   const year = new Date().getFullYear()
+  const [email, setEmail] = useState('')
+  const [fanMsg, setFanMsg] = useState('')
+
+  async function onFanSignup(e) {
+    e.preventDefault()
+    setFanMsg('')
+    try {
+      const res = await fetch('/api/fans/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, source: 'footer' }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (res.ok && data.success) {
+        setFanMsg(data.message || "You're on the list.")
+        setEmail('')
+      } else {
+        setFanMsg(data.message || 'Could not sign up.')
+      }
+    } catch {
+      setFanMsg('Could not sign up.')
+    }
+  }
 
   return (
     <footer className="footer">
@@ -20,6 +44,28 @@ function Footer() {
             <a href="#" aria-label="YouTube">YouTube</a>
             <a href="#" aria-label="Twitch">Twitch</a>
           </div>
+
+          <form className="footer-fan-form" onSubmit={onFanSignup}>
+            <label htmlFor="fan-email" className="footer-fan-label">
+              Fan list
+            </label>
+            <div className="footer-fan-row">
+              <input
+                id="fan-email"
+                type="email"
+                name="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+              <button type="submit" className="footer-fan-btn">
+                Join
+              </button>
+            </div>
+            {fanMsg && <p className="footer-fan-msg">{fanMsg}</p>}
+          </form>
         </div>
 
         <div className="footer-columns">

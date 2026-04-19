@@ -1,10 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { publicUrl } from '../api/client'
 import './Team.css'
 
-function Team() {
-  const [activeGame, setActiveGame] = useState('Valorant')
-
-  const teams = {
+const fallbackTeams = {
     Valorant: [
       {
         id: 1,
@@ -181,10 +179,54 @@ function Team() {
         achievements: ['Strategic Mastermind', 'Multiple Championship Wins']
       }
     ]
-  }
+}
 
-  const games = ['Valorant', 'CS 2', 'Marvel Rivals', 'League of Legends']
-  const currentTeam = teams[activeGame]
+function Team() {
+  const [activeGame, setActiveGame] = useState('Valorant')
+  const [teams, setTeams] = useState(fallbackTeams)
+  const [gameTabOrder, setGameTabOrder] = useState(() => Object.keys(fallbackTeams))
+
+  useEffect(() => {
+    let cancelled = false
+    fetch('/api/players')
+      .then((r) => r.json())
+      .then((data) => {
+        if (cancelled || !data.success || !data.players?.length) return
+        const sorted = [...data.players].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+        const grouped = {}
+        const order = []
+        for (const p of sorted) {
+          if (!grouped[p.game]) {
+            grouped[p.game] = []
+            order.push(p.game)
+          }
+          grouped[p.game].push({
+            id: p._id,
+            name: p.name,
+            role: p.role,
+            imageUrl: p.imageUrl || '',
+            imageEmoji: p.imageEmoji || '👤',
+            achievements: p.achievements || [],
+          })
+        }
+        setTeams(grouped)
+        setGameTabOrder(order)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const games = useMemo(() => gameTabOrder.filter((g) => teams[g]?.length), [gameTabOrder, teams])
+
+  useEffect(() => {
+    if (games.length && !games.includes(activeGame)) {
+      setActiveGame(games[0])
+    }
+  }, [games, activeGame])
+
+  const currentTeam = teams[activeGame] || []
 
   const teamStatsByGame = {
     Valorant: [
@@ -213,7 +255,7 @@ function Team() {
     ]
   }
 
-  const currentStats = teamStatsByGame[activeGame]
+  const currentStats = teamStatsByGame[activeGame] || []
   const statsHeadingId = `stats-heading-${activeGame.replace(/\s+/g, '-').toLowerCase()}`
 
   return (
@@ -246,7 +288,13 @@ function Team() {
             {currentTeam.map((player) => (
               <div key={player.id} className="player-card">
                 <div className="player-image">
-                  <div className="player-avatar">{player.image}</div>
+                  <div className="player-avatar">
+                    {player.imageUrl ? (
+                      <img className="player-photo" src={publicUrl(player.imageUrl)} alt="" />
+                    ) : (
+                      player.imageEmoji || player.image || '👤'
+                    )}
+                  </div>
                 </div>
                 <div className="player-info">
                   <h3 className="player-name">{player.name}</h3>
